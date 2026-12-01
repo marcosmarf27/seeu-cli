@@ -1,0 +1,6 @@
+# Tudo o que é texto vai ao repositório E sai do clone em LF, inclusive no
+# Windows com core.autocrlf=true: o teste "fontes em LF" exige LF nos .mjs, e o
+# instalar.sh com CRLF vira `/bin/sh^M` no WSL.
+* text=auto eol=lf
+# Imagens: nunca normalizar (um byte trocado corrompe o arquivo em silêncio).
+*.png binary

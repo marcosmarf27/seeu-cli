@@ -1,0 +1,10 @@
+# A sessão do SEEU é credencial ao portador: nunca no repositório.
+sessao.json
+*.tmp
+# Autos baixados e planilhas geradas: dados de pessoas presas.
+autos-seeu/
+*.csv
+*.pdf
+*.p7s
+indice.json
+node_modules/

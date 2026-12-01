@@ -1,0 +1,48 @@
+name: Algo não funcionou
+description: A instalação, o login, a leitura dos movimentos e documentos ou a análise no Claude Code ou no Codex deu erro.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar. **Não cole número de processo, nome do sentenciado, CPF nem o conteúdo do `sessao.json`**: a sessão vale como o seu login no SEEU, e um processo de execução identifica uma pessoa presa.
+  - type: dropdown
+    id: etapa
+    attributes:
+      label: Em que etapa
+      options:
+        - Instalação
+        - Login no SEEU
+        - Capa ou movimentações
+        - Documentos ou leitura do texto
+        - Download dos PDFs
+        - Análise no Claude Code
+        - Análise no Codex
+        - Outra
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options:
+        - Windows (PowerShell)
+        - Windows (Claude Code / Git Bash)
+        - Windows (Codex)
+        - WSL
+        - Linux
+        - macOS
+    validations:
+      required: true
+  - type: input
+    id: perfil
+    attributes:
+      label: Seu perfil no SEEU
+      placeholder: Analista judiciário, vara de execução penal
+  - type: textarea
+    id: relato
+    attributes:
+      label: O que aconteceu
+      description: O que você fez e a mensagem que apareceu. Copie o texto do terminal, se houver (o seeu nunca imprime credenciais).
+      render: text
+    validations:
+      required: true

@@ -1,0 +1,40 @@
+name: Testei com o meu perfil
+description: Conte se o seeu funcionou com o seu perfil e a sua área de atuação no SEEU. Ajuda a saber onde ele funciona.
+title: "Testei com o perfil "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Não cole números de processo nem nomes: basta o perfil, o tribunal e o que aconteceu.
+  - type: input
+    id: perfil
+    attributes:
+      label: Perfil e área de atuação
+      description: O que você escolhe depois do login no SEEU.
+      placeholder: Magistrado(a), vara de execução penal
+    validations:
+      required: true
+  - type: input
+    id: tribunal
+    attributes:
+      label: Tribunal
+      placeholder: TJCE
+    validations:
+      required: true
+  - type: dropdown
+    id: resultado
+    attributes:
+      label: Resultado
+      options:
+        - Funcionou (login, movimentos, documentos e leitura)
+        - O login funcionou, a leitura não
+        - O login não terminou (ficou esperando depois da área de atuação)
+        - O login não funcionou
+    validations:
+      required: true
+  - type: textarea
+    id: observacoes
+    attributes:
+      label: Observações
+      description: Mensagens do terminal (as linhas ". frames:" do seeu login ajudam muito), documentos que não vieram, o que mais for útil.
+      render: text
