@@ -49,7 +49,8 @@ interna" são as rotas `*.do` que devolvem HTML.
 | No WSL, o atalho do Git Bash do Windows aparece no PATH | `seeu` resolvia para `/mnt/c/.../seeu` → `MODULE_NOT_FOUND` (Node do Linux com caminho `C:/`) | O `instalar.sh` grava `~/.local/bin/seeu`, que vem antes no PATH. |
 | Sessão do Windows lida no WSL | `seeu status` no WSL achou `%LOCALAPPDATA%\tecjustica-seeu\sessao.json` pelo interop e disse a origem; o arquivo do Windows ficou intocado | `lib/wsl.mjs`: vale a mais recente; a do Windows só é lida. |
 | Node do nvm fora do PATH em shell não interativo | `bash -c`: `node` ausente; `bash -ic`: v24 do nvm | O `instalar.sh` grava o caminho ABSOLUTO do Node no lançador. |
-| Instaladores | Modo clone testado: `instalar.ps1` no PowerShell 5.1 (baixou o Poppler, SHA-256 conferido) e `instalar.sh` no Ubuntu do WSL | — |
+| Instaladores | Modo clone: `instalar.ps1` no PowerShell 5.1 (baixou o Poppler, SHA-256 conferido) e `instalar.sh` no Ubuntu do WSL. As duas **linhas publicadas** (`irm … \| iex` e `curl … \| sh`) rodaram a partir do GitHub: comando, skill e Poppler reaproveitado; o atalho de Git Bash e o `seeu.cmd` (PowerShell 5.1 e 7) responderam; o app baixado passou nos testes no WSL | — |
+| Fim de linha num clone do Windows | `git clone` com `core.autocrlf=true`: fontes e `instalar.sh` saem em LF, os 20 testes passam | `.gitattributes` com `eol=lf`. |
 
 **Armadilha de medição:** no Git Bash desta máquina, `grep -c $'\r'` dentro de
 `"$(...)"` contou TODAS as linhas de cada arquivo, como se todo fonte estivesse
@@ -75,6 +76,9 @@ em CRLF. Contado com Node, só dois arquivos estavam. Conte bytes com Node.
 - `--assinada` e `--original` levaram ao MESMO objeto no teste; o `.p7s` não é
   desempacotado.
 - Uma conversa completa no Codex usando a skill.
+- O passo do `instalar.ps1` que grava o PATH do usuário no registro (copiado do
+  instalador do `pje`): nas rodadas de 01/12/2026 ele foi pulado com
+  `SEEU_INSTALAR_SEM_PATH=1`.
 
 ## Mapa do código
 
