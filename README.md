@@ -89,8 +89,11 @@ Instala o `seeu` e a skill sem `sudo`, e avisa o que falta e precisa de `sudo`: 
 
 1. **Instale** com a linha acima e reabra o terminal (e o Claude Code ou o Codex).
 2. **Entre no SEEU**: `seeu login` abre uma janela do Chrome. Faça o login (Login
-   Corporativo PDPJ) e **escolha a área de atuação**, como sempre. Com um agente, você nem
-   precisa digitar isso: ele abre a janela quando a sessão faltar.
+   Corporativo PDPJ) e **escolha a área de atuação** — esse passo é **obrigatório**: a
+   área liga a sessão a uma vara, e o `seeu` só guarda a sessão depois que a mesa do SEEU
+   abre. Escolha a área da vara com que você trabalha (no teste, um processo de outra
+   área da mesma vara também abriu). Com um agente, você nem precisa digitar o comando:
+   ele abre a janela quando a sessão faltar.
 3. **Use**: peça ao agente (*faça a linha do tempo da execução …*) ou rode `seeu status`
    para conferir a sessão e `seeu ajuda` para ver tudo.
 
@@ -178,10 +181,15 @@ Os detalhes do que foi medido, com data, estão em [docs/TECNICO.md](docs/TECNIC
 ## Problemas comuns
 
 <details>
-<summary><b>O <code>seeu login</code> continua esperando depois de eu escolher a área de atuação</b></summary>
+<summary><b>O <code>seeu login</code> continua esperando depois que eu entrei</b></summary>
 
-O seu perfil cai numa tela que o `seeu` ainda não conhece. Copie as linhas `. frames:` que
-ele mostrou e [abra uma issue](https://github.com/marcosmarf27/seeu-cli/issues/new?template=perfil.yml),
+Confira se você **escolheu a área de atuação**: sem ela o `seeu` não guarda a sessão, e ele
+avisa isso no terminal ("FALTA UM PASSO").
+
+Se você já escolheu e ele segue esperando, o seu perfil caiu numa tela que o `seeu` ainda
+não conhece. Clique no menu **Processo** do SEEU nessa mesma janela: a tela de busca ele
+reconhece, e o login termina. Depois, se puder, copie as linhas `. frames:` que ele
+mostrou e [abra uma issue](https://github.com/marcosmarf27/seeu-cli/issues/new?template=perfil.yml),
 sem número de processo nem nome.
 </details>
 

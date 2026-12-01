@@ -10,7 +10,8 @@ interna" são as rotas `*.do` que devolvem HTML.
 
 | Fato | Valor |
 |---|---|
-| Login | Keycloak do PDPJ (`sso.cloud.pje.jus.br`, realm `pje`, client `seeu-frontend`). Depois do login, a pessoa escolhe a área de atuação (`postLogon.do`) e cai na mesa (`usuario/mesa*.do`). |
+| Login | Keycloak do PDPJ (`sso.cloud.pje.jus.br`, realm `pje`, client `seeu-frontend`). Depois do login, a pessoa escolhe a área de atuação (`postLogon.do`) e cai na mesa (`usuario/mesa*.do`). Frames, em ordem: `logon.do` (carregando) → `postLogon.do` (escolha da área) → `areaAtuacao.do > mesaAnalistaVep.do`. |
+| Área de atuação | Amarra a sessão a uma vara: as rotas internas passam a levar `codVara`/`codTribunal`. Com uma área escolhida, abriu um processo de **outra área da mesma vara**. O `seeu login` a trata como **obrigatória** (só guarda a sessão depois da mesa). Não medido: as rotas de leitura ANTES da escolha, e processo de outra vara. |
 | Sessão | Basta o pote de cookies do host. O SEEU está atrás de um AWS ALB com sticky session (`AWSALB*`) e o `JSESSIONID` é preso ao pod — vão todos juntos. |
 | Charset | ISO-8859-1. `Response.text()` estraga os acentos; o CLI decodifica os bytes como latin1. |
 | Página do processo | `GET /seeu/visualizacaoProcesso.do?actionType=visualizar&numeroUnico=<20 dígitos>` — sem `_tj`. **Com máscara no número, o SEEU responde "Erro geral".** Abriu um processo de outra área de atuação da mesma vara. |

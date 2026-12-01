@@ -18,7 +18,7 @@ import { lerArgs, OPCOES, problemaDasOpcoes } from "./lib/argumentos.mjs";
 import { sair, protegerPipes } from "./lib/sair.mjs";
 import { ehWsl, sessaoDoWindows, escolherSessao } from "./lib/wsl.mjs";
 
-const VERSAO = "0.2.0";
+const VERSAO = "0.2.1";
 const SAIDA = { OK: 0, USO: 1, SESSAO: 2, FALHAS: 3, REDE: 4 };
 
 // ---------------------------------------------------------------------------
@@ -340,7 +340,8 @@ async function cmdBaixar(args, config) {
 const AJUDA = `seeu ${VERSAO} — o SEEU (execução penal) pelo terminal. Só leitura.
 
   seeu login                    Abre o SEEU num Chrome dedicado. Faça o login (PDPJ)
-                                e escolha a área de atuação; a sessão fica guardada.
+                                e escolha a área de atuação — obrigatório: a sessão
+                                só é guardada depois que a mesa do SEEU abre.
   seeu status                   A sessão guardada ainda vale?
   seeu logout [--perfil]        Apaga a sessão (e o perfil do Chrome dedicado).
 

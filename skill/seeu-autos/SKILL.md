@@ -65,12 +65,18 @@ Comece por `seeu status --json`: `{"sessao": "viva"}` (saída 0) ou
 
 Sem sessão viva:
 
-1. Explique ao usuário que vai abrir uma janela do Chrome para ele entrar no
-   SEEU (Login Corporativo PDPJ) e **escolher a área de atuação**, como faz
-   sempre. Você nunca digita nem pede a senha.
+1. Explique ao usuário, ANTES de rodar, os dois passos na janela do Chrome que
+   vai abrir: (1) entrar pelo Login Corporativo PDPJ, como sempre; (2) **escolher
+   a área de atuação — obrigatório**: o `seeu` só guarda a sessão depois que a
+   mesa do SEEU abre. Você nunca digita nem pede a senha.
 2. Rode `seeu login` em PRIMEIRO PLANO, com tempo de espera longo (até 10
    minutos): ele espera a pessoa terminar e prova a sessão antes de guardá-la.
 3. Saída 0: siga. Saída 2: o login não terminou; pergunte o que aconteceu.
+
+Se o usuário disser que já entrou e o `seeu login` segue esperando: quase sempre
+falta escolher a área de atuação (o terminal mostra "FALTA UM PASSO"). Se a área
+já foi escolhida, peça para ele clicar no menu **Processo** do SEEU na mesma
+janela: o `seeu` reconhece essa tela e termina o login.
 
 No **WSL**, o login feito no Windows (`seeu login` no PowerShell) já serve: o
 `seeu` do WSL usa a sessão mais recente entre a dele e a do Windows. Sem tela

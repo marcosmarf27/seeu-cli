@@ -10,7 +10,7 @@ import { ehWsl, escolherSessao, sessaoDoWindows } from "../lib/wsl.mjs";
 import { pastaBase } from "../lib/config.mjs";
 import { dicaSemChrome } from "../lib/chrome.mjs";
 import { dicaSemPdftotext } from "../lib/pdf.mjs";
-import { faltaTela } from "../lib/login.mjs";
+import { faltaTela, etapaDoLogin, lembretesDoLogin } from "../lib/login.mjs";
 import { csv, jsonAscii } from "../lib/saida.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -255,6 +255,32 @@ t("dicas por plataforma (Chrome, pdftotext, tela)", () => {
   assert.equal(faltaTela("linux", { WAYLAND_DISPLAY: "wayland-0" }, false), null);
   assert.match(faltaTela("linux", {}, true), /WINDOWS/);
   assert.match(faltaTela("linux", {}, false), /tela/);
+});
+
+t("etapaDoLogin: as sequências de frames medidas no login real", () => {
+  const H = "seeu.pje.jus.br";
+  assert.equal(etapaDoLogin([H + "/seeu/", "blank", H + "/seeu/usuario/logon.do"]), "carregando");
+  assert.equal(etapaDoLogin([H + "/seeu/", "blank", H + "/seeu/usuario/postLogon.do"]), "area");
+  assert.equal(etapaDoLogin([H + "/seeu/", "blank", H + "/seeu/usuario/areaAtuacao.do", H + "/seeu/usuario/mesaAnalistaVep.do"]), "dentro");
+  // Outro perfil: área escolhida, tela que o seeu não conhece; o menu Processo resolve.
+  assert.equal(etapaDoLogin([H + "/seeu/", "blank", H + "/seeu/usuario/areaAtuacao.do", H + "/seeu/usuario/outraTela.do"]), "desconhecida");
+  assert.equal(etapaDoLogin([H + "/seeu/", "blank", H + "/seeu/usuario/areaAtuacao.do", H + "/seeu/processo/buscaProcesso.do"]), "dentro");
+  assert.equal(etapaDoLogin([]), "carregando");
+});
+
+t("lembretesDoLogin: área obrigatória dita na hora, lembrada em 1 e 3 min, uma vez cada", () => {
+  const ditos = new Set();
+  const chaves = (etapa, ms) => lembretesDoLogin(etapa, ms, ditos).map((x) => x.chave);
+  assert.deepEqual(chaves("area", 0), ["area"]);
+  ditos.add("area");
+  assert.deepEqual(chaves("area", 30000), []);
+  assert.deepEqual(chaves("area", 61000), ["area-1min"]);
+  ditos.add("area-1min");
+  assert.deepEqual(chaves("area", 181000), ["area-3min"]);
+  assert.match(lembretesDoLogin("area", 0, new Set())[0].linhas.join(" "), /obrigatório/);
+  assert.deepEqual(chaves("desconhecida", 5000), []);
+  assert.match(lembretesDoLogin("desconhecida", 21000, ditos)[0].linhas.join(" "), /menu Processo/);
+  assert.deepEqual(chaves("carregando", 999999), []);
 });
 
 t("csv com BOM e CRLF; json só ASCII", () => {
